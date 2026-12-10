@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#171A21"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="COMPLETE CONTROLS, SENSITIVITY &amp; CROSSHAIR"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- 1. مظهر الأزرار والأنالوج المخفي -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="#1B2838"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="1. MODERN HUD ICONS &amp; INVISIBLE ANALOG"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Switch
+                android:id="@+id/switchModernTouchSkin"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Modern Circle Icons (No Text, Standoff 2 Style)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Switch
+                android:id="@+id/switchInvisibleAnalog"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Invisible Floating Analog (Clean Left Screen)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnCustomTouchIcons"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="#2A475E"
+                android:drawableStart="@android:drawable/ic_menu_gallery"
+                android:text="CHANGE ANY BUTTON ICON FROM GALLERY (.PNG)"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 2. الحساسية، الزوم، والجيروسكوب -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="#1B2838"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="2. TOUCH SENSITIVITY, SNIPER ZOOM &amp; GYROSCOPE"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTouchSensitivityLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="General Look Sensitivity (3.0)"
+                android:textColor="#C7D5E0"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/seekTouchSensitivity"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:max="100"
+                android:progress="30"
+                android:progressTint="#66C0F4"
+                android:thumbTint="#66C0F4" />
+
+            <TextView
+                android:id="@+id/tvZoomSensitivityLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="AWP / Sniper Scope Sensitivity Ratio (1.0)"
+                android:textColor="#C7D5E0"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/seekZoomSensitivity"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:max="100"
+                android:progress="50"
+                android:progressTint="#75B022"
+                android:thumbTint="#75B022" />
+
+            <Switch
+                android:id="@+id/switchGyroscope"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="4dp"
+                android:checked="false"
+                android:text="Enable Device Gyroscope Aiming"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 3. مخصص مؤشر التصويب (Crosshair Customizer) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="#1B2838"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="3. CROSSHAIR CUSTOMIZER (CS 1.6)"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <!-- اختيار حجم المؤشر -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnCrossSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#2A475E"
+                    android:text="SMALL"
+                    android:textColor="#66C0F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnCrossMedium"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#171A21"
+                    android:text="MEDIUM"
+                    android:textColor="#C7D5E0"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnCrossLarge"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#171A21"
+                    android:text="LARGE"
+                    android:textColor="#C7D5E0"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- اختيار لون المؤشر -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnCrossColorGreen"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#5C7E10"
+                    android:text="GREEN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btnCrossColorCyan"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#0099CC"
+                    android:text="CYAN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btnCrossColorYellow"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#CC9900"
+                    android:text="YELLOW"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btnCrossColorRed"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#C93B3B"
+                    android:text="RED"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchStaticCrosshair"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:checked="true"
+                android:text="Static Crosshair (Lock Size While Moving / Shooting)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 4. الحركة، البوني هوب، وأزرار CS 1.6 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="#1B2838"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="4. SMART BHOP &amp; PRO ACTION BUTTONS"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Switch
+                android:id="@+id/switchSmartBhop"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Smart Bhop (Tap Jump = Normal | Hold Jump = Auto Bhop)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Switch
+                android:id="@+id/switchQuickSwitchBtn"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Quick Weapon Switch Icon (AWP Fast Switch)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Switch
+                android:id="@+id/switchVoiceMicBtn"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Voice Chat Microphone &amp; Radio Icons"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <Switch
+                android:id="@+id/switchCommandMenuBtn"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:checked="true"
+                android:text="Quick Command &amp; Bot Menu Icon (H-Menu, ESC, TAB)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 5. الحجم، الشفافية، المحرر الحر، وقوالب الأصابع -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="#1B2838"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="5. HUD SCALE, OPACITY &amp; LAYOUT EDITOR"
+                android:textColor="#66C0F4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Global Button Size / Scale (50% - 150%)"
+                android:textColor="#C7D5E0"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/seekTouchScale"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:max="100"
+                android:progress="50"
+                android:progressTint="#75B022"
+                android:thumbTint="#75B022" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Button Opacity (Transparency)"
+                android:textColor="#C7D5E0"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/seekTouchOpacity"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:max="100"
+                android:progress="75"
+                android:progressTint="#66C0F4"
+                android:thumbTint="#66C0F4" />
+
+            <Button
+                android:id="@+id/btnOpenEngineTouchEditor"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginVertical="8dp"
+                android:backgroundTint="#5C7E10"
+                android:drawableStart="@android:drawable/ic_menu_edit"
+                android:text="OPEN VISUAL HUD EDITOR (DRAG &amp; RESIZE)"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnHud2Fingers"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#171A21"
+                    android:text="2 FINGERS"
+                    android:textColor="#C7D5E0"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnHud3Fingers"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#2A475E"
+                    android:text="3 FINGERS"
+                    android:textColor="#66C0F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnHud4Fingers"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#171A21"
+                    android:text="4 FINGERS"
+                    android:textColor="#C7D5E0"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- أزرار الحفظ والاستعادة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBackupHud"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2A475E"
+                android:text="BACKUP HUD CONFIG"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnResetHud"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#C93B3B"
+                android:text="RESET DEFAULT HUD"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
