@@ -29,13 +29,25 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.WindowManager
+import android.graphics.Color
+import su.xash.engine.util.Prefs
 class MainActivity : AppCompatActivity() {
 	private lateinit var binding: ActivityMainBinding
 	private lateinit var appBarConfiguration: AppBarConfiguration
 	private lateinit var navController: NavController
 
-	override fun onCreate(savedInstanceState: Bundle?) {
+		override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+			window.attributes.layoutInDisplayCutoutMode =
+				WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+		}
 
 		binding = ActivityMainBinding.inflate(layoutInflater)
 		setContentView(binding.root)
@@ -48,10 +60,76 @@ class MainActivity : AppCompatActivity() {
 		appBarConfiguration = AppBarConfiguration(navController.graph)
 		setupActionBarWithNavController(navController, appBarConfiguration)
 
+		binding.splashOverlay.visibility = View.VISIBLE
+		Handler(Looper.getMainLooper()).postDelayed({
+			binding.splashOverlay.animate().alpha(0f).setDuration(300).withEndAction {
+				binding.splashOverlay.visibility = View.GONE
+			}.start()
+		}, 1200)
+
+		val currentPath = Prefs(this).gamePath
+		binding.tvCurrentPath.text = "Path: $currentPath"
+
+		setupSidebarNavigation()
+
 		CrashReports.prune(this)
 		showPendingCrashReport()
 
 		checkForEngineUpdate()
+	}
+
+	private fun setupSidebarNavigation() {
+		val navButtons = listOf(
+			binding.btnNavLibrary,
+			binding.btnNavFiles,
+			binding.btnNavControls,
+			binding.btnNavSettings
+		)
+
+		fun highlightButton(activeBtn: View) {
+			for (btn in navButtons) {
+				btn.setBackgroundColor(
+					if (btn == activeBtn) Color.parseColor("#2A475E")
+					else Color.parseColor("#171A21")
+				)
+			}
+		}
+
+		binding.btnNavLibrary.setOnClickListener {
+			highlightButton(it)
+			if (navController.currentDestination?.id != R.id.libraryFragment) {
+				navController.navigate(R.id.libraryFragment)
+			}
+		}
+
+		binding.btnNavFiles.setOnClickListener {
+			highlightButton(it)
+			if (navController.currentDestination?.id != R.id.filesFragment) {
+				try {
+					navController.navigate(R.id.filesFragment)
+				} catch (_: Exception) { }
+			}
+		}
+
+		binding.btnNavControls.setOnClickListener {
+			highlightButton(it)
+			if (navController.currentDestination?.id != R.id.controlsFragment) {
+				try {
+					navController.navigate(R.id.controlsFragment)
+				} catch (_: Exception) { }
+			}
+		}
+
+		binding.btnNavSettings.setOnClickListener {
+			highlightButton(it)
+			if (navController.currentDestination?.id != R.id.appSettingsFragment) {
+				navController.navigate(R.id.appSettingsFragment)
+			}
+		}
+
+		binding.btnNavQuit.setOnClickListener {
+			finishAffinity()
+		}
 	}
 
 	private fun checkForEngineUpdate() {
