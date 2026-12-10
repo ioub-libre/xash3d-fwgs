@@ -3,10 +3,243 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent">
+	
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#171A21"
+        android:fillViewport="true">
 
-	<androidx.fragment.app.FragmentContainerView
-		android:id="@+id/settingsFragment"
-		android:layout_width="match_parent"
-		android:layout_height="match_parent"
-		tools:layout="@android:layout/list_content" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="LAUNCHER &amp; ENGINE SETTINGS"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- 1. بطاقة مسار اللعبة -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="#1B2838"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GAME DATA DIRECTORY"
+                        android:textColor="#66C0F4"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSettingsGamePath"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="/storage/emulated/0/xash"
+                        android:textColor="#C7D5E0"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnChangeGamePath"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:backgroundTint="#2A475E"
+                    android:text="CHANGE PATH"
+                    android:textColor="#66C0F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 2. بطاقة الشاشة ومغير الدقة (Reso Changer + Stretch) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="#1B2838"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="DISPLAY &amp; CUSTOM RESOLUTION"
+                    android:textColor="#66C0F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/switchStretchScreen"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:layout_marginBottom="8dp"
+                    android:checked="true"
+                    android:text="Full Screen &amp; Stretch Aspect Ratio"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <!-- خانات إدخال الدقة المخصصة + زر Apply -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etResoWidth"
+                        android:layout_width="90dp"
+                        android:layout_height="36dp"
+                        android:background="#171A21"
+                        android:gravity="center"
+                        android:hint="800"
+                        android:inputType="number"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#8F98A0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="8dp"
+                        android:text="✕"
+                        android:textColor="#8F98A0"
+                        android:textSize="13sp" />
+
+                    <EditText
+                        android:id="@+id/etResoHeight"
+                        android:layout_width="90dp"
+                        android:layout_height="36dp"
+                        android:background="#171A21"
+                        android:gravity="center"
+                        android:hint="600"
+                        android:inputType="number"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#8F98A0"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnApplyReso"
+                        android:layout_width="95dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="12dp"
+                        android:backgroundTint="#5C7E10"
+                        android:text="APPLY"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- أزرار الدقات السريعة -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnReso800"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:backgroundTint="#171A21"
+                        android:text="800x600"
+                        android:textColor="#C7D5E0"
+                        android:textSize="10sp" />
+
+                    <Button
+                        android:id="@+id/btnReso1024"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="#171A21"
+                        android:text="1024x768"
+                        android:textColor="#C7D5E0"
+                        android:textSize="10sp" />
+
+                    <Button
+                        android:id="@+id/btnResoNative"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="#171A21"
+                        android:text="Native"
+                        android:textColor="#66C0F4"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 3. بطاقة ملفات الإعدادات السريعة (Config Profiles) والمحرك -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1B2838"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="CONFIG PROFILES &amp; RENDERER"
+                    android:textColor="#66C0F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnImportProConfig"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#2A475E"
+                        android:text="LOAD PRO CONFIG (.CFG)"
+                        android:textColor="#66C0F4"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnOpenClassicSettings"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#171A21"
+                        android:text="ENGINE OPTIONS"
+                        android:textColor="#C7D5E0"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- حاوية الإعدادات الأصلية المخفية للحفاظ على استقرار الكود -->
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/settingsFragment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
