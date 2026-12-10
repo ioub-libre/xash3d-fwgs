@@ -1,17 +1,22 @@
 package su.xash.engine.adapters
 
+import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.navigation.findNavController
+import android.widget.Toast
+import androidx.fragment.app.FragmentActivity
+import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import su.xash.engine.R
 import su.xash.engine.databinding.CardGameBinding
 import su.xash.engine.model.Game
+import su.xash.engine.ui.library.LibraryFragment
 import su.xash.engine.ui.library.LibraryViewModel
-
+import su.xash.engine.util.Prefs
+import java.io.File
 
 class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 	ListAdapter<Game, GameAdapter.GameViewHolder>(DiffCallback()) {
@@ -27,8 +32,6 @@ class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 
 	fun gameAt(position: Int): Game = getItem(position)
 
-	// Different game data locations may contain games with the same directory
-	// names, so compare full paths to avoid reusing cards with stale click handlers.
 	private class DiffCallback : DiffUtil.ItemCallback<Game>() {
 		override fun areItemsTheSame(oldItem: Game, newItem: Game): Boolean {
 			return oldItem.basedir == newItem.basedir
@@ -42,7 +45,6 @@ class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 				(oldItem.icon == null) == (newItem.icon == null) &&
 				(oldItem.cover == null) == (newItem.cover == null)
 		}
-
 	}
 
 	inner class GameViewHolder(val binding: CardGameBinding) :
@@ -50,6 +52,7 @@ class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 		fun bind(game: Game) {
 			binding.apply {
 				gameTitle.text = game.title
+				deleteOverlay.visibility = View.GONE
 
 				if (game.icon != null) {
 					gameIcon.visibility = View.VISIBLE
@@ -65,34 +68,58 @@ class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 					gameCover.visibility = View.GONE
 				}
 
-				settingsButton.setOnClickListener {
+				// 1. الضغط العادي: يفتح شاشة التفاصيل المنبثقة (PLAY + ADDONS + INFO)
+				root.setOnClickListener {
+					if (deleteOverlay.visibility == View.VISIBLE) {
+						deleteOverlay.visibility = View.GONE
+						return@setOnClickListener
+					}
 					val selected = currentGame() ?: return@setOnClickListener
-					libraryViewModel.setSelectedGame(selected)
-
-					it.findNavController()
-						.navigate(R.id.action_libraryFragment_to_gameSettingsFragment)
+					val activity = itemView.context as? FragmentActivity
+					val navHost = activity?.supportFragmentManager?.findFragmentById(R.id.fragmentContainerView) as? NavHostFragment
+					val libraryFrag = navHost?.childFragmentManager?.fragments?.firstOrNull { it is LibraryFragment } as? LibraryFragment
+					if (libraryFrag != null) {
+						libraryFrag.openGameDetails(selected)
+					} else {
+						libraryViewModel.startEngine(itemView.context, selected)
+					}
 				}
 
-				root.setOnClickListener { launchEngine() }
-				launchButton.setOnClickListener { launchEngine() }
-			}
-		}
+				// 2. الضغط المطول: يظهر زر سلة المهملات للحذف
+				root.setOnLongClickListener {
+					deleteOverlay.visibility = View.VISIBLE
+					true
+				}
 
-		private fun launchEngine() {
-			val game = currentGame()
+				// 3. الضغط على سلة المهملات: يحذف اللعبة/المود بعد التأكيد
+				btnDeleteGameCard.setOnClickListener {
+					val selected = currentGame() ?: return@setOnClickListener
+					AlertDialog.Builder(itemView.context)
+						.setTitle("Delete ${selected.title}?")
+						.setMessage("Are you sure you want to remove this game/mod folder?")
+						.setPositiveButton("DELETE") { _, _ ->
+							val targetDir = File(Prefs(itemView.context).gamePath, selected.basedir)
+							targetDir.deleteRecursively()
+							deleteOverlay.visibility = View.GONE
+							libraryViewModel.reloadGames()
+							Toast.makeText(itemView.context, "${selected.title} deleted!", Toast.LENGTH_SHORT).show()
+						}
+						.setNegativeButton("CANCEL") { _, _ ->
+							deleteOverlay.visibility = View.GONE
+						}
+						.show()
+				}
 
-			if (game != null) {
-				libraryViewModel.startEngine(itemView.context, game)
+				launchButton.setOnClickListener {
+					val selected = currentGame() ?: return@setOnClickListener
+					libraryViewModel.startEngine(itemView.context, selected)
+				}
 			}
 		}
 
 		private fun currentGame(): Game? {
 			val position = bindingAdapterPosition
-
-			if (position == RecyclerView.NO_POSITION) {
-				return null
-			}
-
+			if (position == RecyclerView.NO_POSITION) return null
 			return gameAt(position)
 		}
 	}
