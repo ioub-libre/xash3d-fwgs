@@ -65,6 +65,8 @@
 		android:allowNativeHeapPointerTagging="false">
 		<activity
 			android:name=".MainActivity"
+			android:screenOrientation="sensorLandscape"
+android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
 			android:exported="true">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
