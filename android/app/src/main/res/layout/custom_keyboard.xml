@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/customKeyboardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fitsSystemWindows="false"
+    android:background="#E6171A21"
+    android:orientation="vertical"
+    android:padding="6dp"
+    android:visibility="gone">
+
+    <!-- الصف 1: شريط أدوات الكونسول والأسهم وزر PASTE والإخفاء -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/keyTab"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#2A475E"
+            android:padding="0dp"
+            android:text="TAB"
+            android:textColor="#66C0F4"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/keyPaste"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1.1"
+            android:backgroundTint="#2A475E"
+            android:padding="0dp"
+            android:text="PASTE"
+            android:textColor="#75B022"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/keySlash"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="/"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/keyDash"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="-"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/keyUnderscore"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="_"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/keyColon"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text=":"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/keyUp"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="▲"
+            android:textColor="#66C0F4"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/keyLeft"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="◀"
+            android:textColor="#66C0F4"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/keyRight"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.8"
+            android:backgroundTint="#1B2838"
+            android:padding="0dp"
+            android:text="▶"
+            android:textColor="#66C0F4"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/keyHideKeyboard"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1"
+            android:backgroundTint="#C93B3B"
+            android:padding="0dp"
+            android:text="▼ HIDE"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- الصف 2: الأرقام من 1 إلى 0 -->
+    <LinearLayout
+        android:id="@+id/rowNumbers"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/key1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="1" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="2" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="3" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="4" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="5" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="6" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="7" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="8" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="9" android:textColor="#FFFFFF" android:textSize="12sp" />
+        <Button android:id="@+id/key0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="0" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- الصف 3: QWERTYUIOP -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/keyQ" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="q" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyW" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="w" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyE" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="e" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyR" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="r" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyT" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="t" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyY" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="y" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyU" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="u" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyI" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="i" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyO" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="o" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyP" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="p" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- الصف 4: ASDFGHJKL -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginBottom="4dp"
+        android:paddingHorizontal="14dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/keyA" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="a" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyS" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="s" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyD" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="d" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyF" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="f" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyG" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="g" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyH" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="h" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyJ" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="j" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyK" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="k" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyL" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="l" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- الصف 5: SHIFT + ZXCVBNM + BACKSPACE -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/keyShift" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3" android:backgroundTint="#2A475E" android:padding="0dp" android:text="⇧" android:textColor="#66C0F4" android:textSize="14sp" />
+        <Button android:id="@+id/keyZ" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="z" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyX" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="x" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyC" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="c" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyV" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="v" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyB" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="b" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyN" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="n" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyM" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#243447" android:padding="0dp" android:text="m" android:textAllCaps="false" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <Button android:id="@+id/keyBackspace" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1.3" android:backgroundTint="#2A475E" android:padding="0dp" android:text="⌫" android:textColor="#FFFFFF" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- الصف 6: الرموز + المسافة + النقطة + ENTER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/keySymbols" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3" android:backgroundTint="#2A475E" android:padding="0dp" android:text="?123" android:textColor="#66C0F4" android:textSize="11sp" />
+        <Button android:id="@+id/keyDot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="." android:textColor="#FFFFFF" android:textSize="14sp" />
+        <Button android:id="@+id/keySpace" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="4.5" android:backgroundTint="#243447" android:padding="0dp" android:text="REALCSM SPACE" android:textColor="#8F98A0" android:textSize="11sp" />
+        <Button android:id="@+id/keyEnter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1.8" android:backgroundTint="#5C7E10" android:padding="0dp" android:text="ENTER / RUN" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>
