@@ -31,4 +31,12 @@
 		android:id="@+id/crashLogsFragment"
 		android:name="su.xash.engine.ui.settings.CrashLogsFragment"
 		android:label="@string/crash_logs" />
+	    <fragment
+        android:id="@+id/filesFragment"
+        android:name="su.xash.engine.ui.FilesFragment"
+        android:label="Files" />
+    <fragment
+        android:id="@+id/controlsFragment"
+        android:name="su.xash.engine.ui.ControlsFragment"
+        android:label="Controls" />
 </navigation>
