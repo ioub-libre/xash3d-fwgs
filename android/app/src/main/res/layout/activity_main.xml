@@ -6,31 +6,216 @@
 	android:layout_height="match_parent"
 	android:fitsSystemWindows="true">
 
-	<com.google.android.material.appbar.AppBarLayout
-		android:id="@+id/appBarLayout"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		app:layout_constraintLeft_toLeftOf="parent"
-		app:layout_constraintRight_toRightOf="parent"
-		app:layout_constraintTop_toTopOf="parent">
+	    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#171A21"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-		<androidx.appcompat.widget.Toolbar
-			android:id="@+id/toolbar"
-			android:layout_width="match_parent"
-			android:layout_height="match_parent" />
+        <!-- 1. الواجهة الرئيسية للانشر (يمين ويسار) -->
+        <LinearLayout
+            android:id="@+id/mainLauncherLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
 
-	</com.google.android.material.appbar.AppBarLayout>
+            <!-- القائمة الجانبية اليسرى (155dp) -->
+            <LinearLayout
+                android:id="@+id/sidebarLayout"
+                android:layout_width="155dp"
+                android:layout_height="match_parent"
+                android:background="#1B2838"
+                android:orientation="vertical"
+                android:padding="10dp">
 
-	<androidx.fragment.app.FragmentContainerView
-		android:id="@+id/fragmentContainerView"
-		android:name="androidx.navigation.fragment.NavHostFragment"
-		android:layout_width="0dp"
-		android:layout_height="0dp"
-		app:defaultNavHost="true"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appBarLayout"
-		app:navGraph="@navigation/nav_graph"
-		tools:layout="@layout/fragment_library" />
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="center"
+                    android:text="REALCSM 1.6"
+                    android:textColor="#66C0F4"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- المجموعة الأولى: اللعب والملفات -->
+                <Button
+                    android:id="@+id/btnNavLibrary"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginBottom="6dp"
+                    android:backgroundTint="#2A475E"
+                    android:drawableStart="@android:drawable/ic_menu_sort_by_size"
+                    android:drawablePadding="8dp"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="10dp"
+                    android:text="LIBRARY"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnNavFiles"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:backgroundTint="#171A21"
+                    android:drawableStart="@android:drawable/ic_menu_agenda"
+                    android:drawablePadding="8dp"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="10dp"
+                    android:text="FILES"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="8dp"
+                    android:background="#2A475E" />
+
+                <!-- المجموعة الثانية: التحكم والإعدادات -->
+                <Button
+                    android:id="@+id/btnNavControls"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginBottom="6dp"
+                    android:backgroundTint="#171A21"
+                    android:drawableStart="@android:drawable/ic_menu_compass"
+                    android:drawablePadding="8dp"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="10dp"
+                    android:text="CONTROLS"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnNavSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:backgroundTint="#171A21"
+                    android:drawableStart="@android:drawable/ic_menu_preferences"
+                    android:drawablePadding="8dp"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="10dp"
+                    android:text="SETTINGS"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- المجموعة الثالثة: الخروج -->
+                <Button
+                    android:id="@+id/btnNavQuit"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:backgroundTint="#C93B3B"
+                    android:drawableStart="@android:drawable/ic_lock_power_off"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="QUIT"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- الجهة اليمنى: شريط الحالة العلوي + مساحة المحتوى -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- شريط علوي أنيق لعرض المسار وحالة النظام -->
+                <LinearLayout
+                    android:id="@+id/topStatusBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:background="#1B2838"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <TextView
+                        android:id="@+id/tvCurrentPath"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="middle"
+                        android:singleLine="true"
+                        android:text="Path: /storage/emulated/0/xash"
+                        android:textColor="#8F98A0"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvEngineVersion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="READY"
+                        android:textColor="#75B022"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.Toolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/fragmentContainerView"
+                    android:name="androidx.navigation.fragment.NavHostFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:defaultNavHost="true"
+                    app:navGraph="@navigation/nav_graph"
+                    tools:layout="@layout/fragment_library" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 2. شاشة البداية والتحميل المتحركة (تظهر عند الفتح ثم تختفي) -->
+        <LinearLayout
+            android:id="@+id/splashOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#171A21"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REALCSM 1.6"
+                android:textColor="#66C0F4"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSplashStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Checking game files..."
+                android:textColor="#8F98A0"
+                android:textSize="13sp" />
+
+            <ProgressBar
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="240dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#75B022" />
+        </LinearLayout>
+
+    </FrameLayout>
+	
 </androidx.constraintlayout.widget.ConstraintLayout>
