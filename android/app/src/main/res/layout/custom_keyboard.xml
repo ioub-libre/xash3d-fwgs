@@ -230,7 +230,7 @@
         android:layout_height="34dp"
         android:orientation="horizontal">
 
-        <Button android:id="@+id/keySymbols" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3" android:backgroundTint="#2A475E" android:padding="0dp" android:text="?123" android:textColor="#66C0F4" android:textSize="11sp" />
+        <Button android:id="@+id/keySymbols" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.3" android:backgroundTint="#2A475E" android:padding="0dp" android:text="123" android:textColor="#66C0F4" android:textSize="11sp" />
         <Button android:id="@+id/keyDot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1" android:backgroundTint="#1B2838" android:padding="0dp" android:text="." android:textColor="#FFFFFF" android:textSize="14sp" />
         <Button android:id="@+id/keySpace" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="4.5" android:backgroundTint="#243447" android:padding="0dp" android:text="REALCSM SPACE" android:textColor="#8F98A0" android:textSize="11sp" />
         <Button android:id="@+id/keyEnter" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_weight="1.8" android:backgroundTint="#5C7E10" android:padding="0dp" android:text="ENTER / RUN" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
