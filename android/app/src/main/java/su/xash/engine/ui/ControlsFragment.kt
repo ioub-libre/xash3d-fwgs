@@ -1,7 +1,6 @@
 package su.xash.engine.ui
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,7 +32,6 @@ class ControlsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 1. الحساسية العامة وحساسية القناصة (AWP Zoom)
         binding.seekTouchSensitivity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 val sens = (progress.coerceAtLeast(5)) / 10.0
@@ -54,7 +52,6 @@ class ControlsFragment : Fragment() {
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
 
-        // 2. الجيروسكوب والأنالوج المخفي
         binding.switchGyroscope.setOnCheckedChangeListener { _, isChecked ->
             writeEngineConfig("gyro_enable", if (isChecked) "1" else "0")
         }
@@ -63,7 +60,6 @@ class ControlsFragment : Fragment() {
             writeEngineConfig("touch_move_indicator", if (isChecked) "0" else "1")
         }
 
-        // 3. مخصص مؤشر التصويب (Crosshair Customizer)
         binding.btnCrossSmall.setOnClickListener { writeEngineConfig("cl_crosshair_size", "\"small\"") }
         binding.btnCrossMedium.setOnClickListener { writeEngineConfig("cl_crosshair_size", "\"medium\"") }
         binding.btnCrossLarge.setOnClickListener { writeEngineConfig("cl_crosshair_size", "\"large\"") }
@@ -77,7 +73,6 @@ class ControlsFragment : Fragment() {
             writeEngineConfig("cl_dynamiccrosshair", if (isChecked) "0" else "1")
         }
 
-        // 4. البوني هوب الذكي (Smart Bhop)
         binding.switchSmartBhop.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 writeEngineConfig("alias +smartbhop \"alias _special @bhop;@bhop\"; alias -smartbhop \"alias _special\"; alias @bhop \"+jump;wait;-jump;wait;special\"; bind SPACE +smartbhop", "")
@@ -86,7 +81,6 @@ class ControlsFragment : Fragment() {
             }
         }
 
-        // 5. تغيير أيقونة أي زر من معرض الصور (GDroid Style)
         binding.btnCustomTouchIcons.setOnClickListener {
             val buttons = arrayOf("Fire Button (fire.png)", "Jump / Bhop Button (jump.png)", "Crouch Button (crouch.png)", "Scope Button (use.png)", "Reload Button (reload.png)", "Quick Switch (invnext.png)")
             val files = arrayOf("fire.png", "jump.png", "crouch.png", "use.png", "reload.png", "invnext.png")
@@ -99,13 +93,11 @@ class ControlsFragment : Fragment() {
                 .show()
         }
 
-        // 6. فتح محرر المحرك الأصلي لإضافة أزرار جديدة
         binding.btnOpenEngineTouchEditor.setOnClickListener {
             writeEngineConfig("touch_enabledit", "1")
             Toast.makeText(requireContext(), "Touch Editor Enabled! Launch game to edit buttons.", Toast.LENGTH_LONG).show()
         }
 
-        // 7. الحفظ والاستعادة
         binding.btnBackupHud.setOnClickListener {
             backupTouchConfig()
         }
@@ -118,7 +110,7 @@ class ControlsFragment : Fragment() {
 
     private fun writeEngineConfig(key: String, value: String) {
         try {
-            val gameDir = File(Prefs(requireContext()).gamePath, "cstrike")
+            val gameDir = File(Prefs.getGamePath(requireContext()), "cstrike")
             if (!gameDir.exists()) gameDir.mkdirs()
             val cfgFile = File(gameDir, "userconfig.cfg")
             val line = if (value.isEmpty()) "$key\n" else "$key $value\n"
@@ -128,7 +120,7 @@ class ControlsFragment : Fragment() {
 
     private fun copyCustomButtonIcon(uri: Uri, targetName: String) {
         try {
-            val touchDir = File(Prefs(requireContext()).gamePath, "valve/touch_default")
+            val touchDir = File(Prefs.getGamePath(requireContext()), "valve/touch_default")
             if (!touchDir.exists()) touchDir.mkdirs()
             val outFile = File(touchDir, targetName)
             requireContext().contentResolver.openInputStream(uri)?.use { input ->
@@ -142,7 +134,7 @@ class ControlsFragment : Fragment() {
 
     private fun backupTouchConfig() {
         try {
-            val base = File(Prefs(requireContext()).gamePath)
+            val base = Prefs.getGamePath(requireContext())
             val src = File(base, "cstrike/touch.cfg")
             val dst = File(base, "cstrike/touch_backup.cfg")
             if (src.exists()) {
