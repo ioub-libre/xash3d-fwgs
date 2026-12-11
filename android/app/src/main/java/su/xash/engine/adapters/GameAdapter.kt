@@ -98,7 +98,7 @@ class GameAdapter(private val libraryViewModel: LibraryViewModel) :
 						.setTitle("Delete ${selected.title}?")
 						.setMessage("Are you sure you want to remove this game/mod folder?")
 						.setPositiveButton("DELETE") { _, _ ->
-							val targetDir = File(Prefs(itemView.context).gamePath, selected.basedir)
+							val targetDir = File(Prefs.getGamePath(itemView.context), selected.basedir.name)
 							targetDir.deleteRecursively()
 							deleteOverlay.visibility = View.GONE
 							libraryViewModel.reloadGames()
