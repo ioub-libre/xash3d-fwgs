@@ -2,12 +2,15 @@ package su.xash.engine.ui.library
 
 import android.Manifest
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
@@ -41,6 +44,7 @@ import java.io.BufferedReader
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStreamReader
+import java.util.Locale
 
 class LibraryFragment : Fragment(), MenuProvider {
 	private var _binding: FragmentLibraryBinding? = null
@@ -151,26 +155,26 @@ class LibraryFragment : Fragment(), MenuProvider {
 			(binding.gamesList.adapter as GameAdapter).submitList(games)
 		}
 
-		// 1. شريط البحث الفوري
 		binding.etSearchGame.addTextChangedListener(object : TextWatcher {
 			override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 			override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-				val query = s?.toString()?.trim()?.lowercase() ?: ""
+				val query = s?.toString()?.trim()?.lowercase(Locale.ROOT) ?: ""
 				val filtered = if (query.isEmpty()) allGamesList
-				else allGamesList.filter { it.title.lowercase().contains(query) || it.basedir.lowercase().contains(query) }
+				else allGamesList.filter {
+					it.title.lowercase(Locale.ROOT).contains(query) ||
+						it.basedir.name.lowercase(Locale.ROOT).contains(query)
+				}
 				(binding.gamesList.adapter as GameAdapter).submitList(filtered)
 			}
 			override fun afterTextChanged(s: Editable?) {}
 		})
 
-		// 2. زر إضافة لعبة سريعة -> يفتح مدير الملفات المدمج
 		binding.btnAddGameQuick.setOnClickListener {
 			try {
 				findNavController().navigate(R.id.filesFragment)
 			} catch (_: Exception) { }
 		}
 
-		// 3. تيرمينال / كونسول CS2 المنبثق
 		binding.btnOpenTerminal.setOnClickListener {
 			binding.terminalOverlay.visibility = View.VISIBLE
 		}
@@ -187,7 +191,6 @@ class LibraryFragment : Fragment(), MenuProvider {
 			}
 		}
 
-		// 4. أزرار شاشة تفاصيل اللعبة المنبثقة
 		binding.btnCloseDetails.setOnClickListener {
 			binding.gameDetailsOverlay.visibility = View.GONE
 		}
@@ -206,19 +209,19 @@ class LibraryFragment : Fragment(), MenuProvider {
 	fun openGameDetails(game: Game) {
 		selectedGameForDetails = game
 		binding.tvDetailGameTitle.text = game.title
-		binding.tvInfoFolder.text = game.basedir
+		binding.tvInfoFolder.text = game.basedir.name
 
-		val baseDir = File(Prefs(requireContext()).gamePath, game.basedir)
+		val baseDir = game.basedir
 		val sizeMb = calculateFolderSizeMb(baseDir)
 		binding.tvInfoSize.text = "$sizeMb MB"
 
 		val isComplete = File(baseDir, "liblist.gam").exists()
 		binding.tvInfoStatus.text = if (isComplete) "COMPLETE ✔" else "MISSING FILES"
 		binding.tvInfoStatus.setTextColor(
-			android.graphics.Color.parseColor(if (isComplete) "#75B022" else "#C93B3B")
+			Color.parseColor(if (isComplete) "#75B022" else "#C93B3B")
 		)
 
-		val prefs = requireContext().getSharedPreferences("realcsm_prefs", android.content.Context.MODE_PRIVATE)
+		val prefs = requireContext().getSharedPreferences("realcsm_prefs", Context.MODE_PRIVATE)
 		val customReso = prefs.getString("custom_reso", "Native (Stretch)") ?: "Native (Stretch)"
 		binding.tvInfoReso.text = customReso
 		binding.tvInfoRenderer.text = "GL4ES / OpenGL"
@@ -250,7 +253,7 @@ class LibraryFragment : Fragment(), MenuProvider {
 					1 -> { pendingAddonSubFolder = "maps"; addonPickerLauncher.launch("*/*") }
 					2 -> { pendingAddonSubFolder = "sound"; addonPickerLauncher.launch("*/*") }
 					3 -> {
-						val customDir = File(Prefs(requireContext()).gamePath, "${game.basedir}/addons")
+						val customDir = File(game.basedir, "addons")
 						customDir.deleteRecursively()
 						Toast.makeText(requireContext(), "Addons reset!", Toast.LENGTH_SHORT).show()
 					}
@@ -264,10 +267,10 @@ class LibraryFragment : Fragment(), MenuProvider {
 		try {
 			var fileName = "addon_file"
 			requireContext().contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-				val idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+				val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
 				if (cursor.moveToFirst() && idx >= 0) fileName = cursor.getString(idx)
 			}
-			val destDir = File(Prefs(requireContext()).gamePath, "${game.basedir}/$pendingAddonSubFolder")
+			val destDir = File(game.basedir, pendingAddonSubFolder)
 			if (!destDir.exists()) destDir.mkdirs()
 			val outFile = File(destDir, fileName)
 			requireContext().contentResolver.openInputStream(uri)?.use { input ->
@@ -294,7 +297,7 @@ class LibraryFragment : Fragment(), MenuProvider {
 		}
 		lifecycleScope.launch(Dispatchers.IO) {
 			val output = try {
-				val workDir = File(Prefs(requireContext()).gamePath)
+				val workDir = Prefs.getGamePath(requireContext())
 				if (!workDir.exists()) workDir.mkdirs()
 				val process = ProcessBuilder("/system/bin/sh", "-c", cmd)
 					.directory(workDir)
