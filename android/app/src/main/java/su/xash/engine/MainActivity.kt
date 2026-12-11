@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
 			}.start()
 		}, 1200)
 
-		val currentPath = Prefs(this).gamePath
+		val currentPath = Prefs.getGamePath(this).absolutePath
 		binding.tvCurrentPath.text = "Path: $currentPath"
 
 		setupSidebarNavigation()
