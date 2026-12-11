@@ -1,9 +1,11 @@
 package su.xash.engine.ui
 
 import android.app.AlertDialog
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.provider.OpenableColumns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -47,14 +49,13 @@ class FilesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val xashRoot = File(Prefs(requireContext()).gamePath)
+        val xashRoot = Prefs.getGamePath(requireContext())
         if (!xashRoot.exists()) xashRoot.mkdirs()
         currentDir = xashRoot
 
         binding.rvFileBrowser.layoutManager = LinearLayoutManager(requireContext())
         loadDirectory(currentDir)
 
-        // أزرار التنقل العلوي
         binding.btnFileBack.setOnClickListener {
             currentDir.parentFile?.let { parent ->
                 if (parent.canRead()) loadDirectory(parent)
@@ -62,7 +63,7 @@ class FilesFragment : Fragment() {
         }
 
         binding.btnFileHomeXash.setOnClickListener {
-            val root = File(Prefs(requireContext()).gamePath)
+            val root = Prefs.getGamePath(requireContext())
             if (!root.exists()) root.mkdirs()
             loadDirectory(root)
         }
@@ -73,17 +74,14 @@ class FilesFragment : Fragment() {
             else Toast.makeText(requireContext(), "Cannot access Downloads folder", Toast.LENGTH_SHORT).show()
         }
 
-        // الميزة الأيقونية: التثبيت الذكي التلقائي
         binding.btnSmartAutoInstall.setOnClickListener {
             smartInstallLauncher.launch("*/*")
         }
 
-        // استيراد وفك ضغط أرشيف ZIP
         binding.btnImportZipArchive.setOnClickListener {
             zipImportLauncher.launch("application/zip")
         }
 
-        // إنشاء مجلد جديد
         binding.btnCreateNewFolder.setOnClickListener {
             showInputDialog("New Folder", "Enter folder name") { name ->
                 val newFolder = File(currentDir, name)
@@ -94,7 +92,6 @@ class FilesFragment : Fragment() {
             }
         }
 
-        // لصق الملف المنسوخ أو المنقول
         binding.btnPasteFile.setOnClickListener {
             clipboardFile?.let { src ->
                 val dest = File(currentDir, src.name)
@@ -111,7 +108,6 @@ class FilesFragment : Fragment() {
             }
         }
 
-        // شريط العمليات السفلي
         binding.btnFileExtract.setOnClickListener {
             selectedFile?.let { file ->
                 if (file.extension.equals("zip", ignoreCase = true)) {
@@ -164,7 +160,6 @@ class FilesFragment : Fragment() {
             }
         }
 
-        // محرر النصوص المدمج
         binding.btnSaveEditorFile.setOnClickListener {
             editingFile?.let { file ->
                 try {
@@ -190,11 +185,8 @@ class FilesFragment : Fragment() {
         val files = dir.listFiles()?.sortedWith(compareBy({ !it.isDirectory }, { it.name.lowercase() })) ?: emptyList()
         binding.rvFileBrowser.adapter = SimpleFileAdapter(files,
             onClick = { file ->
-                if (file.isDirectory) {
-                    loadDirectory(file)
-                } else {
-                    openFileAction(file)
-                }
+                if (file.isDirectory) loadDirectory(file)
+                else openFileAction(file)
             },
             onLongClick = { file ->
                 selectedFile = file
@@ -227,17 +219,16 @@ class FilesFragment : Fragment() {
         try {
             val fileName = getFileNameFromUri(uri) ?: return
             val ext = fileName.substringAfterLast('.', "").lowercase()
-            val cstrikeDir = File(Prefs(requireContext()).gamePath, "cstrike")
+            val cstrikeDir = File(Prefs.getGamePath(requireContext()), "cstrike")
 
             val targetSubFolder = when (ext) {
                 "bsp", "nav", "txt" -> "maps"
                 "mdl" -> "models"
                 "wav", "mp3" -> "sound"
                 "spr" -> "sprites"
-                "wad", "cfg" -> ""
                 else -> {
                     if (ext == "zip") {
-                        extractZipFromUri(uri, File(Prefs(requireContext()).gamePath))
+                        extractZipFromUri(uri, Prefs.getGamePath(requireContext()))
                         return
                     }
                     ""
@@ -252,7 +243,7 @@ class FilesFragment : Fragment() {
                 FileOutputStream(destFile).use { output -> input.copyTo(output) }
             }
             loadDirectory(currentDir)
-            Toast.makeText(requireContext(), "⚡ Installed $fileName into cstrike/$targetSubFolder!", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), "Installed $fileName into cstrike/$targetSubFolder!", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             Toast.makeText(requireContext(), "Auto-install failed", Toast.LENGTH_SHORT).show()
         }
@@ -307,7 +298,7 @@ class FilesFragment : Fragment() {
     private fun getFileNameFromUri(uri: Uri): String? {
         var name: String? = null
         requireContext().contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-            val index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+            val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             if (cursor.moveToFirst() && index >= 0) name = cursor.getString(index)
         }
         return name ?: uri.lastPathSegment
@@ -348,8 +339,8 @@ class FilesFragment : Fragment() {
             val tv = TextView(parent.context).apply {
                 layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 setPadding(24, 22, 24, 22)
-                textSize = 13sp
-                setTextColor(android.graphics.Color.parseColor("#C7D5E0"))
+                textSize = 13f
+                setTextColor(Color.parseColor("#C7D5E0"))
             }
             return VH(tv)
         }
