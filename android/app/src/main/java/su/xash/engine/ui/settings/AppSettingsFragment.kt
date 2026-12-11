@@ -25,7 +25,8 @@ class AppSettingsFragment : Fragment() {
 	private val pickFolderLauncher = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
 		uri?.let { treeUri ->
 			val path = "/storage/emulated/0/" + (treeUri.lastPathSegment?.substringAfter(':') ?: "xash")
-			Prefs.setGamePath(requireContext(), File(path))
+			requireContext().getSharedPreferences("xash_preferences", Context.MODE_PRIVATE).edit().putString("gamepath", path).apply()
+
 			binding.tvSettingsGamePath.text = path
 			Toast.makeText(requireContext(), "Game path updated to: $path", Toast.LENGTH_LONG).show()
 		}
