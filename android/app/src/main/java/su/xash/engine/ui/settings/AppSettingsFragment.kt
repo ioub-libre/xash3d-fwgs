@@ -1,7 +1,6 @@
 package su.xash.engine.ui.settings
 
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -26,7 +25,7 @@ class AppSettingsFragment : Fragment() {
 	private val pickFolderLauncher = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
 		uri?.let { treeUri ->
 			val path = "/storage/emulated/0/" + (treeUri.lastPathSegment?.substringAfter(':') ?: "xash")
-			Prefs(requireContext()).gamePath = path
+			Prefs.setGamePath(requireContext(), File(path))
 			binding.tvSettingsGamePath.text = path
 			Toast.makeText(requireContext(), "Game path updated to: $path", Toast.LENGTH_LONG).show()
 		}
@@ -46,9 +45,8 @@ class AppSettingsFragment : Fragment() {
 			.commit()
 
 		val prefs = requireContext().getSharedPreferences("realcsm_prefs", Context.MODE_PRIVATE)
-		binding.tvSettingsGamePath.text = Prefs(requireContext()).gamePath
+		binding.tvSettingsGamePath.text = Prefs.getGamePath(requireContext()).absolutePath
 
-		// 1. تغيير مسار اللعبة
 		binding.btnChangeGamePath.setOnClickListener {
 			try {
 				pickFolderLauncher.launch(null)
@@ -57,14 +55,12 @@ class AppSettingsFragment : Fragment() {
 			}
 		}
 
-		// 2. ملء الشاشة والتمدد (Stretch)
 		binding.switchStretchScreen.isChecked = prefs.getBoolean("stretch_screen", true)
 		binding.switchStretchScreen.setOnCheckedChangeListener { _, isChecked ->
 			prefs.edit().putBoolean("stretch_screen", isChecked).apply()
 			writeEngineVideoConfig("vid_stretch", if (isChecked) "1" else "0")
 		}
 
-		// 3. مغير الدقة المخصص + زر APPLY
 		binding.etResoWidth.setText(prefs.getString("reso_w", "800"))
 		binding.etResoHeight.setText(prefs.getString("reso_h", "600"))
 
@@ -95,12 +91,10 @@ class AppSettingsFragment : Fragment() {
 			applyCustomResolution(w, h)
 		}
 
-		// 4. استيراد ملف إعدادات المحترفين (.CFG)
 		binding.btnImportProConfig.setOnClickListener {
 			pickConfigLauncher.launch("*/*")
 		}
 
-		// 5. إظهار أو إخفاء إعدادات المحرك الأصلية المتقدمة
 		binding.btnOpenClassicSettings.setOnClickListener {
 			binding.settingsFragment.visibility =
 				if (binding.settingsFragment.visibility == View.VISIBLE) View.GONE else View.VISIBLE
@@ -124,7 +118,7 @@ class AppSettingsFragment : Fragment() {
 
 	private fun writeEngineVideoConfig(key: String, value: String) {
 		try {
-			val gameDir = File(Prefs(requireContext()).gamePath, "cstrike")
+			val gameDir = File(Prefs.getGamePath(requireContext()), "cstrike")
 			if (!gameDir.exists()) gameDir.mkdirs()
 			val cfgFile = File(gameDir, "userconfig.cfg")
 			cfgFile.appendText("$key $value\n")
@@ -133,7 +127,7 @@ class AppSettingsFragment : Fragment() {
 
 	private fun importProConfigFile(uri: Uri) {
 		try {
-			val gameDir = File(Prefs(requireContext()).gamePath, "cstrike")
+			val gameDir = File(Prefs.getGamePath(requireContext()), "cstrike")
 			if (!gameDir.exists()) gameDir.mkdirs()
 			val targetCfg = File(gameDir, "userconfig.cfg")
 			if (targetCfg.exists()) {
